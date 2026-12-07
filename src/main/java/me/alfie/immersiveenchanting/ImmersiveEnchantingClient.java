@@ -16,7 +16,10 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 
 public class ImmersiveEnchantingClient implements ClientModInitializer {
 
@@ -25,12 +28,18 @@ public class ImmersiveEnchantingClient implements ClientModInitializer {
         ClientConfig.load();
         Networking.initClient();
         MenuScreens.register(ModMenus.ENCHANTING_TABLE_MENU, EnchantingTableScreen::new);
-        BlockEntityRenderers.register(BlockEntityType.ENCHANTING_TABLE, EnchantingTableItemRenderer::new);
+        BlockEntityRenderers.register(enchantingTableType(), EnchantingTableItemRenderer::new);
         ClientDatapackUpdatedEvent.EVENT.register(CostDatapack::resolveClientRegistry);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ServerConfig.restoreLocalSettings());
         TooltipDescriptionExtensions.registerInternalTooltipDescriptions(
                 new RegisterDescriptionLayoutEvent(TooltipDescriptionExtensions::register)
         );
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> ApiPostEvents.postRegisterTooltipDescriptionsEvent());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static BlockEntityType<EnchantingTableBlockEntity> enchantingTableType() {
+        return (BlockEntityType<EnchantingTableBlockEntity>) (BlockEntityType<?>)
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("enchanting_table"));
     }
 }

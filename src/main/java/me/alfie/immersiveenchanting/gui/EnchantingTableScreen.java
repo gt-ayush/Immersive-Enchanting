@@ -122,7 +122,6 @@ public class EnchantingTableScreen extends CommonAbstractContainerScreen<@NotNul
     public void render(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
         this.extractContents(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
         this.extractCarriedItem(gx.graphics(), mousePos.x(), mousePos.y());
-        this.extractSnapbackItem(gx.graphics());
 
         //Update tooltip manager
         List<Node> renderedNodes = enchantingTab.branchManager().getAllNodes();

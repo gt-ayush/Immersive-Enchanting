@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.ChiseledBookShelfBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.TagValueOutput;
 import org.jetbrains.annotations.NotNull;
@@ -32,9 +31,9 @@ import java.util.List;
  * <p>Each bookshelf slot is rolled independently using a weighted loot table.
  * Supports enchanted ancient book generation.
  */
-public class FillChiseledBookshelfProcessor extends StructureProcessor {
+public class FillChiseledBookshelfProcessor implements StructureProcessor {
 
-    private static final MapCodec<FillChiseledBookshelfProcessor> CODEC =
+    public static final MapCodec<FillChiseledBookshelfProcessor> CODEC =
             RecordCodecBuilder.mapCodec(instance -> instance.group(
                     ChiseledBookshelfLootEntry.CODEC.listOf().fieldOf("items").forGetter(e -> e.simpleLootTable)
             ).apply(instance, FillChiseledBookshelfProcessor::new));
@@ -45,10 +44,10 @@ public class FillChiseledBookshelfProcessor extends StructureProcessor {
         this.simpleLootTable = simpleLootTable;
     }
 
-    protected static MapCodec<FillChiseledBookshelfProcessor> codec() {
+    @Override
+    public MapCodec<FillChiseledBookshelfProcessor> codec() {
         return CODEC;
     }
-    @Override protected @NotNull StructureProcessorType<?> getType() {return ModStructureProcessors.FILL_CHISELED_BOOKSHELF;}
 
     /**
      * Post-processes structure generation by filling chiseled bookshelves with loot.
@@ -85,7 +84,7 @@ public class FillChiseledBookshelfProcessor extends StructureProcessor {
             processedBlocks.add(block);
         }
 
-        return super.finalizeProcessing(level, position, referencePos, originalBlockInfoList, processedBlocks, settings);
+        return processedBlocks;
     }
 
     /**

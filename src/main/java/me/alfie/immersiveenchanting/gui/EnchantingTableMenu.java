@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -277,7 +278,7 @@ public class EnchantingTableMenu extends AbstractContainerMenu {
         // Fallback path: return items to the player so they aren't lost.
         for (int i = 0; i < this.container.getContainerSize(); i++) {
             ItemStack stack = this.container.removeItemNoUpdate(i);
-            if (!stack.isEmpty()) player.getInventory().placeItemBackInInventory(stack);
+            if (!stack.isEmpty()) player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
         }
     }
 

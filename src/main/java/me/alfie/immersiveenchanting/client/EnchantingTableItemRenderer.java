@@ -56,7 +56,7 @@ public class EnchantingTableItemRenderer extends EnchantTableRenderer {
         poseStack.scale(scale, scale, scale);
 
         //Spin around vertical axis.
-        poseStack.mulPose(Axis.YP.rotation(clock / 50.0F));
+        poseStack.rotate(Axis.YP, clock / 50.0F);
 
         itemState.submit(poseStack, submitNodeCollector, state.lightCoords, 0, 0);
         poseStack.popPose();
