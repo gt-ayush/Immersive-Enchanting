@@ -4,7 +4,6 @@ import me.alfie.alfinolib.networking.NetworkPacket;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 import me.alfie.alfinolib.util.ResourceId;
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
-import me.alfie.immersiveenchanting.config.ServerConfig;
 import me.alfie.immersiveenchanting.datapack.enchantment_cost.CostRegistry;
 import me.alfie.immersiveenchanting.gui.EnchantingTableMenu;
 import me.alfie.immersiveenchanting.util.EnchantmentUtil;
@@ -14,7 +13,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -60,18 +58,13 @@ public record AvailableEnchantmentsPacket(List<ResourceKey<Enchantment>> availab
     };
 
     @Override
-    public void exec(IPayloadContext context) {
-        Player player = context.player();
+    public void exec(Player player) {
         if(!(player.containerMenu instanceof EnchantingTableMenu menu)) return;
 
         List<Holder<Enchantment>> enchantmentHolders = EnchantmentUtil.toHolders(
                 availableEnchantments, player.registryAccess());
 
-        if(ServerConfig.areAncientBooksRequired()) {
-            menu.setAvailableEnchantments(enchantmentHolders);
-        } else {
-            menu.setAvailableEnchantments(CostRegistry.server().getAllEnabledEnchantmentHolders());
-        }
+        menu.setAvailableEnchantments(enchantmentHolders);
     }
 
 }

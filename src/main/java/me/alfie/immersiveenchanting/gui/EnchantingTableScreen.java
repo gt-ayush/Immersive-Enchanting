@@ -256,7 +256,7 @@ public class EnchantingTableScreen extends CommonAbstractContainerScreen<@NotNul
         if(isTabKeyDown) {
             if (enchantingTab().isDisplay(EnchantingTab.Display.ENCHANTMENTS)
             && getMenu().getToolSlot().hasItem()
-            && !getMenu().getToolSlot().getItem().is(ModItems.ANCIENT_BOOK.get())) {
+            && !getMenu().getToolSlot().getItem().is(ModItems.ANCIENT_BOOK)) {
                 enchantingTab.setDisplay(EnchantingTab.Display.MOD_FILTERS);
                 FxHelper.playTabDown(player());
                 rebuildBranches();

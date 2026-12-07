@@ -3,47 +3,44 @@ package me.alfie.immersiveenchanting.creativetab;
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
 import me.alfie.immersiveenchanting.item.ModItems;
 import me.alfie.immersiveenchanting.util.EnchantmentUtil;
+import net.minecraft.core.Registry;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
+public final class ModCreativeTab {
+    public static final CreativeModeTab ENCHANTING_TAB = Registry.register(
+            BuiltInRegistries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(ImmersiveEnchanting.MODID, "enchanting"),
+            CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+                    .title(Component.translatable("itemGroup.immersiveenchanting.enchanting"))
+                    .icon(() -> new ItemStack(Items.ENCHANTING_TABLE))
+                    .displayItems((parameters, output) -> {
+                        output.accept(Items.ENCHANTING_TABLE);
+                        output.accept(Items.CHISELED_BOOKSHELF);
+                        output.accept(ModItems.CREATIVE_BOOKSHELF_ITEM);
+                        output.accept(Items.LAPIS_LAZULI);
 
-public class ModCreativeTab {
-    private static final DeferredRegister<CreativeModeTab> CREATIVE_REGISTER =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ImmersiveEnchanting.MODID);
+                        for (Holder<Enchantment> enchantment : EnchantmentUtil.getAllEnchantmentsInRegistry(parameters.holders())) {
+                            ItemStack stack = new ItemStack(ModItems.ANCIENT_BOOK);
+                            EnchantmentUtil.setStoredEnchantment(stack, enchantment);
+                            output.accept(stack);
+                        }
 
-    public static final Supplier<CreativeModeTab> ENCHANTING_TAB = CREATIVE_REGISTER.register("enchanting", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.immersiveenchanting.enchanting"))
-            .icon(() -> new ItemStack(Items.ENCHANTING_TABLE))
-            .build());
+                        output.accept(ModItems.ARCANE_MEMORIES_MUSIC_DISC);
+                        output.accept(ModItems.BIBLIOCLASM_MUSIC_DISC);
+                    })
+                    .build()
+    );
 
-    public static void register(IEventBus eventBus) {
-        CREATIVE_REGISTER.register(eventBus);
+    private ModCreativeTab() {
     }
 
-    public static void build(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTab() == ModCreativeTab.ENCHANTING_TAB.get()) {
-            event.accept(new ItemStack(Items.ENCHANTING_TABLE));
-            event.accept(new ItemStack(Items.CHISELED_BOOKSHELF));
-            event.accept(new ItemStack(ModItems.CREATIVE_BOOKSHELF_ITEM.get()));
-            event.accept(new ItemStack(Items.LAPIS_LAZULI));
-
-            for(Holder<Enchantment> enchantmentHolder : EnchantmentUtil.getAllEnchantmentsInRegistry(event.getParameters().holders())) {
-                ItemStack stack = new ItemStack(ModItems.ANCIENT_BOOK.get());
-                EnchantmentUtil.setStoredEnchantment(stack, enchantmentHolder);
-                event.accept(stack);
-            }
-
-            event.accept(new ItemStack(ModItems.ARCANE_MEMORIES_MUSIC_DISC.get()));
-            event.accept(new ItemStack(ModItems.BIBLIOCLASM_MUSIC_DISC.get()));
-        }
+    public static void register() {
     }
 }

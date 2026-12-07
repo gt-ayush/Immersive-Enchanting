@@ -98,7 +98,7 @@ public class EnchantingTableMenu extends AbstractContainerMenu {
      * @param pos             The position of the enchanting table block
      */
     public EnchantingTableMenu(int containerId, Inventory playerInventory, @Nullable Level level, @Nullable BlockPos pos) {
-        super(ModMenus.ENCHANTING_TABLE_MENU.get(), containerId);
+        super(ModMenus.ENCHANTING_TABLE_MENU, containerId);
         this.blockPos = pos;
         this.level = level;
         this.access = ContainerLevelAccess.create(level, pos);
@@ -226,7 +226,7 @@ public class EnchantingTableMenu extends AbstractContainerMenu {
             }
 
             //Quick move into menu
-            if(stack.has(DataComponents.ENCHANTABLE) || stack.is(Items.ENCHANTED_BOOK) || stack.is(ModItems.ANCIENT_BOOK.get()) || stack.is(ModItems.CREATIVE_BOOKSHELF_ITEM)) {
+            if(stack.has(DataComponents.ENCHANTABLE) || stack.is(Items.ENCHANTED_BOOK) || stack.is(ModItems.ANCIENT_BOOK) || stack.is(ModItems.CREATIVE_BOOKSHELF_ITEM)) {
                 if (!this.moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
             } else if(enchantingFuelItems.contains(stack.getItem())) {
                 if (!this.moveItemStackTo(stack, 1, 2, false)) return ItemStack.EMPTY;

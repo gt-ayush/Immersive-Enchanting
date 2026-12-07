@@ -23,7 +23,7 @@ public class TabButton implements ScreenEventListener {
     private final int x = 200;
     private final int y = 126;
 
-    private ItemStack icon = new ItemStack(ModItems.ANCIENT_BOOK.get(), 1);
+    private ItemStack icon = new ItemStack(ModItems.ANCIENT_BOOK, 1);
     private Component label = Component.empty();
 
     /**
@@ -52,7 +52,7 @@ public class TabButton implements ScreenEventListener {
     public void render(GuiGraphicsX gx, MousePos mousePos) {
         if(screen.isState(ScreenState.ENCHANTING)) {
             label = Component.translatable("immersiveenchanting.tab.book");
-            icon = new ItemStack(ModItems.ANCIENT_BOOK.get(), 1);
+            icon = new ItemStack(ModItems.ANCIENT_BOOK, 1);
         } else if (screen.isState(ScreenState.BOOKS)) {
             label = Component.translatable("immersiveenchanting.tab.enchanting");
             icon = new ItemStack(Items.ENCHANTING_TABLE, 1);

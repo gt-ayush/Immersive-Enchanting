@@ -11,7 +11,7 @@ import me.alfie.immersiveenchanting.datapack.enchantment_cost.codec.CostLevels;
 import me.alfie.immersiveenchanting.util.EnchantmentUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -19,7 +19,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 
 import java.awt.*;
 import java.util.*;
@@ -33,7 +32,7 @@ public class CostDatapack extends ModDatapack<CostData, CostRegistry> {
 
     private CostRegistry DATA;
 
-    public CostDatapack(RegistryAccess registryAccess) {
+    public CostDatapack(HolderLookup.Provider registryAccess) {
         super(CostData.CODEC, DEFINITION, registryAccess);
     }
 

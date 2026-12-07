@@ -26,7 +26,7 @@ public class CostHelper {
 
         if(!stackToEnchant.is(Items.BOOK)) {
             if(!isEnchantmentNextLevel(stackToEnchant, enchantmentHolder, level)) return false;
-            if(!stackToEnchant.supportsEnchantment(enchantmentHolder)) return false;
+            if(!enchantmentHolder.value().isSupportedItem(stackToEnchant)) return false;
         }
 
         return tryConsumeValidCostAndFuel(

@@ -17,7 +17,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -56,8 +55,7 @@ public record RemoveEnchantmentPacket(ResourceKey<Enchantment> enchantmentKey, i
     };
 
     @Override
-    public void exec(IPayloadContext context) {
-        Player player = context.player();
+    public void exec(Player player) {
         if (!(player.containerMenu instanceof EnchantingTableMenu menu)) return;
         if(!ServerConfig.isEnchantmentRemovalAllowed()) return;
 
@@ -81,6 +79,6 @@ public record RemoveEnchantmentPacket(ResourceKey<Enchantment> enchantmentKey, i
 
         menu.getToolSlot().set(EnchantmentUtil.tryConvertVanillaBook(stack));
 
-        FxHelper.playEnchantmentRemove(context.player().level(), menu.getBlockPos());
+        FxHelper.playEnchantmentRemove(player.level(), menu.getBlockPos());
     }
 }

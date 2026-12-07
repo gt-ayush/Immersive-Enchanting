@@ -16,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -54,8 +53,7 @@ public record EnchantPacket(ResourceKey<Enchantment> enchantmentKey, int level) 
     };
 
     @Override
-    public void exec(IPayloadContext context) {
-        Player player = context.player();
+    public void exec(Player player) {
         if(!(player.containerMenu instanceof EnchantingTableMenu menu)) return;
 
         Holder<Enchantment> enchantmentHolder = EnchantmentUtil.toHolder(enchantmentKey,
@@ -73,7 +71,7 @@ public record EnchantPacket(ResourceKey<Enchantment> enchantmentKey, int level) 
 
             menu.getToolSlot().set(EnchantmentUtil.tryConvertVanillaBook(stack));
 
-            FxHelper.playEnchantSuccess(context.player(), menu.getBlockPos(), isHighestTier);
+            FxHelper.playEnchantSuccess(player, menu.getBlockPos(), isHighestTier);
         }
     }
 }

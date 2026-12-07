@@ -7,7 +7,7 @@ import me.alfie.immersiveenchanting.api.node.NodeData;
 import me.alfie.immersiveenchanting.api.node.NodePayload;
 import me.alfie.immersiveenchanting.networking.ReplicatePacket;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import me.alfie.alfinolib.networking.Networking;
 
 public record ReplicateNodeData() implements NodePayload {
 

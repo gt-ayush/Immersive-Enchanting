@@ -1,14 +1,13 @@
 package me.alfie.immersiveenchanting.datapack.node_sounds;
 
 import me.alfie.alfinolib.datapacks.DatapackKey;
-import me.alfie.alfinolib.datapacks.DatapackRegistry;
+import me.alfie.alfinolib.datapacks.DatapackDefinition;
 import me.alfie.alfinolib.datapacks.ModDatapack;
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +20,7 @@ public class NodeSoundsDatapack extends ModDatapack<NodeSoundMap, NodeSoundMap> 
     private NodeSoundMap DATA = new NodeSoundMap(new HashMap<>());
 
 
-    public NodeSoundsDatapack(RegistryAccess registryAccess) {
+    public NodeSoundsDatapack(HolderLookup.Provider registryAccess) {
         super(NodeSoundMap.CODEC, DEFINITION, registryAccess);
     }
 

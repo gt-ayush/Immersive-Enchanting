@@ -22,7 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.*;
 
@@ -36,7 +35,7 @@ public class BranchFactory {
 
         addDefaultBranches(event);
 
-        NeoForge.EVENT_BUS.post(event);
+        BuildBranchesEvent.EVENT.invoker().buildBranches(event);
 
         List<NodeBranch> branches = event.getBranches();
         List<Float> angles = generateBranchAngles(branches.size());
@@ -49,7 +48,7 @@ public class BranchFactory {
     }
 
     private static void addDefaultBranches(BuildBranchesEvent event) {
-        if(event.getStack().is(ModItems.ANCIENT_BOOK.get())) {
+        if(event.getStack().is(ModItems.ANCIENT_BOOK)) {
             buildAncientBookBranches(event);
         } else {
             buildEnchantingBranches(event);
@@ -72,7 +71,7 @@ public class BranchFactory {
         if(event.getCanvas().screen().enchantingTab().isDisplay(EnchantingTab.Display.ENCHANTMENTS)) {
 
             for (Holder<Enchantment> applicableEnchantment : applicableEnchantments) {
-                String modid = applicableEnchantment.getKey().identifier().getNamespace();
+                String modid = applicableEnchantment.unwrapKey().orElseThrow().identifier().getNamespace();
                 String filteredModid = event.getCanvas().screen().enchantingTab().getFilteredModid();
                 if(filteredModid == null || filteredModid.equals(modid)) {
                     if(!event.costRegistry().isRegistered(applicableEnchantment)
@@ -98,7 +97,7 @@ public class BranchFactory {
         Set<String> modids = new HashSet<>();
 
         for(Holder<Enchantment> enchantmentHolder : applicableEnchantments) {
-            String modid = enchantmentHolder.getKey().identifier().getNamespace();
+            String modid = enchantmentHolder.unwrapKey().orElseThrow().identifier().getNamespace();
             if(modids.contains(modid)) continue;
             modids.add(modid);
 
@@ -238,10 +237,10 @@ public class BranchFactory {
         List<Holder<Enchantment>> applicableEnchantments = new ArrayList<>();
 
         for(Holder<Enchantment> enchantment : allEnchantments) {
-            Set<Holder<Enchantment>> itemEnchantments = new HashSet<>(stack.getTagEnchantments().keySet());
+            Set<Holder<Enchantment>> itemEnchantments = new HashSet<>(stack.getEnchantments().keySet());
             itemEnchantments.remove(enchantment);
             if(!EnchantmentHelper.isEnchantmentCompatible(itemEnchantments, enchantment)) continue;
-            if(stack.supportsEnchantment(enchantment)) applicableEnchantments.add(enchantment);
+            if(enchantment.value().isSupportedItem(stack)) applicableEnchantments.add(enchantment);
         }
         return applicableEnchantments;
     }

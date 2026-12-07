@@ -48,7 +48,7 @@ public class FillChiseledBookshelfProcessor extends StructureProcessor {
     protected static MapCodec<FillChiseledBookshelfProcessor> codec() {
         return CODEC;
     }
-    @Override protected @NotNull StructureProcessorType<?> getType() {return ModStructureProcessors.FILL_CHISELED_BOOKSHELF.get();}
+    @Override protected @NotNull StructureProcessorType<?> getType() {return ModStructureProcessors.FILL_CHISELED_BOOKSHELF;}
 
     /**
      * Post-processes structure generation by filling chiseled bookshelves with loot.
@@ -153,7 +153,7 @@ public class FillChiseledBookshelfProcessor extends StructureProcessor {
 
         if(roll < chance) {
             ItemStack stack = new ItemStack(lootEntry.item(), 1);
-            if(stack.is(ModItems.ANCIENT_BOOK.get())) EnchantmentUtil.setStoredEnchantment(stack,
+            if(stack.is(ModItems.ANCIENT_BOOK)) EnchantmentUtil.setStoredEnchantment(stack,
                     CostRegistry.server().getRandomEnchantment(random));
 
             return stack;

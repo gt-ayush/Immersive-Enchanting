@@ -43,7 +43,7 @@ public record EnchantmentNodeData(ResourceId enchantmentId, int level) implement
                         screen.tooltipManager().startHold(node);
                     } else {
                         Holder<Enchantment> enchantmentHolder = EnchantmentUtil.toHolder(data.enchantmentId(), screen.registryAccess());
-                        Networking.sendToServer(new EnchantPacket(enchantmentHolder.getKey(), data.level()));
+                        Networking.sendToServer(new EnchantPacket(enchantmentHolder.unwrapKey().orElseThrow(), data.level()));
                     }
 
                 }

@@ -1,112 +1,94 @@
 package me.alfie.immersiveenchanting.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
-import org.apache.commons.lang3.tuple.Pair;
 import org.joml.Vector3i;
 
-public class ServerConfig {
+import java.util.Properties;
 
-    public static final ServerConfig CONFIG;
-    public static final ModConfigSpec CONFIG_SPEC;
+public final class ServerConfig {
+    private static final Properties DEFAULTS = new Properties();
+    private static final Properties localValues;
+    private static volatile Properties values;
 
-    public final ModConfigSpec.ConfigValue<Boolean> DISABLE_ANCIENT_BOOK_REQUIREMENT;
-
-    public final ModConfigSpec.ConfigValue<Integer> BOOKSHELF_SEARCH_X;
-    public final ModConfigSpec.ConfigValue<Integer> BOOKSHELF_SEARCH_Y;
-    public final ModConfigSpec.ConfigValue<Integer> BOOKSHELF_SEARCH_Z;
-
-    public final ModConfigSpec.ConfigValue<Boolean> ALLOW_ENCHANTMENT_REMOVAL;
-
-    public final ModConfigSpec.ConfigValue<Boolean> OBFUSCATE_LOCKED_ENCHANTMENTS;
-
-    public final ModConfigSpec.ConfigValue<Boolean> DISABLE_ENCHANTED_BOOK_TRADES;
+    static {
+        DEFAULTS.setProperty("disableAncientBookRequirement", "false");
+        DEFAULTS.setProperty("bookshelfSearchX", "2");
+        DEFAULTS.setProperty("bookshelfSearchY", "3");
+        DEFAULTS.setProperty("bookshelfSearchZ", "2");
+        DEFAULTS.setProperty("allowEnchantmentRemoval", "true");
+        DEFAULTS.setProperty("obfuscateLockedEnchantments", "true");
+        DEFAULTS.setProperty("disableEnchantedBookTrades", "true");
+        DEFAULTS.setProperty("enchantedBookLootMode", "REPLACE");
+        localValues = FabricConfig.load("immersiveenchanting-server.properties", DEFAULTS);
+        values = localValues;
+    }
 
     public enum EnchantedBookLootMode {
         REPLACE,
         REMOVE
     }
 
-    public final ModConfigSpec.EnumValue<EnchantedBookLootMode> ENCHANTED_BOOK_LOOT_MODE;
-
-    static {
-        Pair<ServerConfig, ModConfigSpec> pair =
-                new ModConfigSpec.Builder().configure(ServerConfig::new);
-
-        CONFIG = pair.getLeft();
-        CONFIG_SPEC = pair.getRight();
-    }
-
-    // Constructor takes only the builder
-    public ServerConfig(ModConfigSpec.Builder builder) {
-        builder.push("bookshelves");
-        BOOKSHELF_SEARCH_X = builder
-                .comment("The number of blocks in the X-position that the enchanting table can detect chiseled bookshelves. Each 'row' can hold up to 96 books. If you have many enchantments, you may need to increase this value to provide more space.") // translatable comment
-                .translation("immersiveenchanting.config.bookshelf_search_x") // translatable label
-                .defineInRange("bookshelfSearchX", 2, 2, 8);
-        BOOKSHELF_SEARCH_Y = builder
-                .comment("The number of blocks in the Y-position that the enchanting table can detect chiseled bookshelves. Each 'row' can hold up to 96 books. If you have many enchantments, you may need to increase this value to provide more space.") // translatable comment
-                .translation("immersiveenchanting.config.bookshelf_search_y") // translatable label
-                .defineInRange("bookshelfSearchY", 3, 1, 8);
-        BOOKSHELF_SEARCH_Z = builder
-                .comment("The number of blocks in the Z-position that the enchanting table can detect chiseled bookshelves. Each 'row' can hold up to 96 books. If you have many enchantments, you may need to increase this value to provide more space.") // translatable comment
-                .translation("immersiveenchanting.config.bookshelf_search_z") // translatable label
-                .defineInRange("bookshelfSearchZ", 2, 2, 8);
-        builder.pop();
-
-
-
-        builder.push("enchantingtable");
-        ALLOW_ENCHANTMENT_REMOVAL = builder
-                .comment("Allow enchantments to be removed in the enchanting table.")
-                .translation("immersiveenchanting.config.allow_enchantment_removal")
-                .define("allowEnchantmentRemoval", true);
-
-        OBFUSCATE_LOCKED_ENCHANTMENTS = builder
-                .comment("If enabled, enchantments that have not been found will be obfuscated in the enchanting table.")
-                .translation("immersiveenchanting.config.obfuscate_locked_enchantments")
-                .define("obfuscateLockedEnchantments", true);
-
-        DISABLE_ANCIENT_BOOK_REQUIREMENT = builder
-                .comment("If enabled, Ancient Books are no longer required to unlock enchantments at the enchanting table. Enchantments still cost experience and materials as usual.")
-                .translation("immersiveenchanting.config.disable_ancient_book_requirement")
-                .define("disableAncientBookRequirement", false);
-        builder.pop();
-
-        builder.push("enchantedbooks");
-        ENCHANTED_BOOK_LOOT_MODE = builder
-                .comment("Choose whether enchanted books should be removed completely or replaced with ancient books. Ancient books still spawn as normal.")
-                .translation("immersiveenchanting.config.enchanted_book_loot_mode")
-                .defineEnum("enchantedBookLootMode", EnchantedBookLootMode.REPLACE);
-
-        DISABLE_ENCHANTED_BOOK_TRADES = builder
-                .comment("If enabled, vanilla enchanted books will not appear in villager trades.")
-                .translation("immersiveenchanting.config.disable_enchanted_book_trades")
-                .define("disableEnchantedBookTrades", true);
+    private ServerConfig() {
     }
 
     public static boolean areAncientBooksRequired() {
-        return !ServerConfig.CONFIG.DISABLE_ANCIENT_BOOK_REQUIREMENT.get();
+        return !FabricConfig.getBoolean(values, "disableAncientBookRequirement");
     }
 
     public static Vector3i getBookshelfSearchRadius() {
-        return new Vector3i(ServerConfig.CONFIG.BOOKSHELF_SEARCH_X.get(),
-                ServerConfig.CONFIG.BOOKSHELF_SEARCH_Y.get(),
-                ServerConfig.CONFIG.BOOKSHELF_SEARCH_Z.get());
+        return new Vector3i(
+                FabricConfig.getInt(values, "bookshelfSearchX", 2, 8),
+                FabricConfig.getInt(values, "bookshelfSearchY", 1, 8),
+                FabricConfig.getInt(values, "bookshelfSearchZ", 2, 8)
+        );
     }
 
     public static boolean isEnchantmentRemovalAllowed() {
-        return ServerConfig.CONFIG.ALLOW_ENCHANTMENT_REMOVAL.get();
+        return FabricConfig.getBoolean(values, "allowEnchantmentRemoval");
     }
 
     public static boolean isEnchantedBookLootMode(EnchantedBookLootMode mode) {
-        return ServerConfig.CONFIG.ENCHANTED_BOOK_LOOT_MODE.get() == mode;
+        return getLootMode() == mode;
+    }
+
+    public static EnchantedBookLootMode getLootMode() {
+        try {
+            return EnchantedBookLootMode.valueOf(values.getProperty("enchantedBookLootMode"));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid value for enchantedBookLootMode", e);
+        }
     }
 
     public static boolean areEnchantedBookTradesDisabled() {
-        return ServerConfig.CONFIG.DISABLE_ENCHANTED_BOOK_TRADES.get();
+        return FabricConfig.getBoolean(values, "disableEnchantedBookTrades");
     }
 
     public static boolean isObfuscateLockedEnchantments() {
-        return ServerConfig.CONFIG.OBFUSCATE_LOCKED_ENCHANTMENTS.get();
+        return FabricConfig.getBoolean(values, "obfuscateLockedEnchantments");
+    }
+
+    public static void applySynchronizedSettings(
+            boolean ancientBooksRequired,
+            int bookshelfX,
+            int bookshelfY,
+            int bookshelfZ,
+            boolean allowEnchantmentRemoval,
+            boolean obfuscateLockedEnchantments,
+            boolean disableEnchantedBookTrades,
+            EnchantedBookLootMode lootMode
+    ) {
+        Properties synchronizedValues = new Properties(DEFAULTS);
+        synchronizedValues.setProperty("disableAncientBookRequirement", Boolean.toString(!ancientBooksRequired));
+        synchronizedValues.setProperty("bookshelfSearchX", Integer.toString(bookshelfX));
+        synchronizedValues.setProperty("bookshelfSearchY", Integer.toString(bookshelfY));
+        synchronizedValues.setProperty("bookshelfSearchZ", Integer.toString(bookshelfZ));
+        synchronizedValues.setProperty("allowEnchantmentRemoval", Boolean.toString(allowEnchantmentRemoval));
+        synchronizedValues.setProperty("obfuscateLockedEnchantments", Boolean.toString(obfuscateLockedEnchantments));
+        synchronizedValues.setProperty("disableEnchantedBookTrades", Boolean.toString(disableEnchantedBookTrades));
+        synchronizedValues.setProperty("enchantedBookLootMode", lootMode.name());
+        values = synchronizedValues;
+    }
+
+    public static void restoreLocalSettings() {
+        values = localValues;
     }
 }

@@ -8,7 +8,6 @@ import me.alfie.immersiveenchanting.util.EnchantmentUtil;
 import me.alfie.immersiveenchanting.util.FxHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class TooltipManager {
 

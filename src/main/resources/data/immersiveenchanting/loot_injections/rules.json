@@ -1,0 +1,245 @@
+{
+  "rules": [
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_ENABLED",
+      "minRolls": 1,
+      "maxRolls": 2,
+      "tables": [
+        {"table": "minecraft:chests/abandoned_mineshaft", "chance": 0.1},
+        {"table": "minecraft:chests/ancient_city", "chance": 0.1},
+        {"table": "minecraft:chests/bastion_treasure", "chance": 0.1},
+        {"table": "minecraft:chests/nether_bridge", "chance": 0.1},
+        {"table": "minecraft:chests/bastion_bridge", "chance": 0.1},
+        {"table": "minecraft:chests/bastion_other", "chance": 0.1},
+        {"table": "minecraft:chests/ruined_portal", "chance": 0.1},
+        {"table": "minecraft:chests/end_city_treasure", "chance": 0.5},
+        {"table": "minecraft:chests/simple_dungeon", "chance": 0.1},
+        {"table": "minecraft:chests/stronghold_library", "chance": 0.5},
+        {"table": "minecraft:chests/stronghold_corridor", "chance": 0.1},
+        {"table": "minecraft:chests/desert_pyramid", "chance": 0.1},
+        {"table": "minecraft:chests/jungle_temple", "chance": 0.1},
+        {"table": "minecraft:chests/pillager_outpost", "chance": 0.1},
+        {"table": "minecraft:chests/igloo_chest", "chance": 0.1},
+        {"table": "minecraft:chests/woodland_mansion", "chance": 0.1},
+        {"table": "minecraft:chests/trial_chambers/reward", "chance": 0.1},
+        {"table": "minecraft:chests/village/village_temple", "chance": 0.1},
+        {"table": "minecraft:chests/village/village_cartographer", "chance": 0.1},
+        {"table": "minecraft:chests/underwater_ruin_big", "chance": 0.1},
+        {"table": "minecraft:chests/underwater_ruin_small", "chance": 0.1},
+        {"table": "minecraft:chests/buried_treasure", "chance": 0.1},
+        {"table": "minecraft:chests/shipwreck_treasure", "chance": 0.1}
+      ]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:bane_of_arthropods",
+        "minecraft:blast_protection",
+        "minecraft:knockback",
+        "minecraft:looting",
+        "minecraft:lunge",
+        "minecraft:projectile_protection",
+        "minecraft:protection",
+        "minecraft:sharpness",
+        "minecraft:silk_touch",
+        "minecraft:smite",
+        "minecraft:sweeping_edge",
+        "minecraft:unbreaking"
+      ],
+      "tables": [{"table": "minecraft:chests/abandoned_mineshaft", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:bane_of_arthropods",
+        "minecraft:feather_falling",
+        "minecraft:knockback",
+        "minecraft:looting",
+        "minecraft:lunge",
+        "minecraft:sharpness",
+        "minecraft:smite",
+        "minecraft:sweeping_edge",
+        "minecraft:swift_sneak"
+      ],
+      "tables": [{"table": "minecraft:chests/ancient_city", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:fire_aspect",
+        "minecraft:fire_protection",
+        "minecraft:flame",
+        "minecraft:soul_speed"
+      ],
+      "tables": [
+        {"table": "minecraft:chests/bastion_bridge", "chance": 0.25},
+        {"table": "minecraft:chests/bastion_other", "chance": 0.25},
+        {"table": "minecraft:chests/bastion_treasure", "chance": 0.25}
+      ]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:looting",
+        "minecraft:fortune",
+        "minecraft:luck_of_the_sea"
+      ],
+      "tables": [
+        {"table": "minecraft:chests/buried_treasure", "chance": 0.25},
+        {"table": "minecraft:chests/shipwreck_treasure", "chance": 0.25}
+      ]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:efficiency",
+        "minecraft:fortune",
+        "minecraft:silk_touch",
+        "minecraft:unbreaking"
+      ],
+      "tables": [
+        {"table": "minecraft:chests/desert_pyramid", "chance": 0.25},
+        {"table": "minecraft:chests/jungle_temple", "chance": 0.25}
+      ]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_ENABLED",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "tables": [
+        {"table": "minecraft:chests/end_city_treasure", "chance": 0.25},
+        {"table": "minecraft:chests/stronghold_library", "chance": 0.25}
+      ]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": ["minecraft:frost_walker"],
+      "tables": [{"table": "minecraft:chests/igloo_chest", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:bane_of_arthropods",
+        "minecraft:fire_aspect",
+        "minecraft:fire_protection",
+        "minecraft:flame",
+        "minecraft:knockback",
+        "minecraft:looting",
+        "minecraft:lunge",
+        "minecraft:sharpness",
+        "minecraft:smite",
+        "minecraft:soul_speed",
+        "minecraft:sweeping_edge"
+      ],
+      "tables": [
+        {"table": "minecraft:chests/nether_bridge", "chance": 0.25},
+        {"table": "minecraft:chests/ruined_portal", "chance": 0.25}
+      ]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:knockback",
+        "minecraft:multishot",
+        "minecraft:piercing",
+        "minecraft:power",
+        "minecraft:punch",
+        "minecraft:quick_charge"
+      ],
+      "tables": [{"table": "minecraft:chests/pillager_outpost", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:bane_of_arthropods",
+        "minecraft:blast_protection",
+        "minecraft:knockback",
+        "minecraft:looting",
+        "minecraft:lunge",
+        "minecraft:projectile_protection",
+        "minecraft:protection",
+        "minecraft:sharpness",
+        "minecraft:smite",
+        "minecraft:sweeping_edge",
+        "minecraft:thorns"
+      ],
+      "tables": [{"table": "minecraft:chests/simple_dungeon", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:blast_protection",
+        "minecraft:projectile_protection",
+        "minecraft:protection",
+        "minecraft:thorns"
+      ],
+      "tables": [{"table": "minecraft:chests/stronghold_corridor", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": ["minecraft:breach", "minecraft:density", "minecraft:wind_burst"],
+      "tables": [{"table": "minecraft:chests/trial_chambers/reward", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:channeling",
+        "minecraft:impaling",
+        "minecraft:loyalty",
+        "minecraft:riptide"
+      ],
+      "tables": [{"table": "minecraft:chests/underwater_ruin_big", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:aqua_affinity",
+        "minecraft:depth_strider",
+        "minecraft:luck_of_the_sea",
+        "minecraft:lure",
+        "minecraft:respiration"
+      ],
+      "tables": [{"table": "minecraft:chests/underwater_ruin_small", "chance": 0.25}]
+    },
+    {
+      "mode": "RANDOM_ENCHANTMENT_FROM_LIST",
+      "minRolls": 1,
+      "maxRolls": 1,
+      "enchantments": [
+        "minecraft:infinity",
+        "minecraft:multishot",
+        "minecraft:piercing",
+        "minecraft:power",
+        "minecraft:punch",
+        "minecraft:quick_charge"
+      ],
+      "tables": [{"table": "minecraft:chests/woodland_mansion", "chance": 0.25}]
+    }
+  ]
+}

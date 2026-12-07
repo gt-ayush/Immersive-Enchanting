@@ -1,31 +1,28 @@
 package me.alfie.immersiveenchanting.gui;
 
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
+public final class ModMenus {
 
-public class ModMenus {
-
-    public static final DeferredRegister<MenuType<?>> REGISTER = DeferredRegister.create(Registries.MENU, ImmersiveEnchanting.MODID);
-    public static final Supplier<MenuType<EnchantingTableMenu>> ENCHANTING_TABLE_MENU = REGISTER.register(
-            "enchanting_table_menu", () -> new MenuType<>(
+    public static final MenuType<EnchantingTableMenu> ENCHANTING_TABLE_MENU = Registry.register(
+            BuiltInRegistries.MENU,
+            Identifier.fromNamespaceAndPath(ImmersiveEnchanting.MODID, "enchanting_table_menu"),
+            new MenuType<>(
                     (containerId, playerInventory) ->
                             new EnchantingTableMenu(containerId, playerInventory, null, null),
                     FeatureFlags.DEFAULT_FLAGS
             )
     );
 
-    public static void register(IEventBus eventBus) {
-        REGISTER.register(eventBus);
+    private ModMenus() {
     }
 
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(ENCHANTING_TABLE_MENU.get(), EnchantingTableScreen::new);
+    public static void register() {
     }
+
 }

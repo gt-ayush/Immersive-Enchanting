@@ -1,15 +1,14 @@
 package me.alfie.immersiveenchanting.datapack.mod_icons;
 
 import me.alfie.alfinolib.datapacks.DatapackKey;
-import me.alfie.alfinolib.datapacks.DatapackRegistry;
+import me.alfie.alfinolib.datapacks.DatapackDefinition;
 import me.alfie.alfinolib.datapacks.ModDatapack;
 import me.alfie.alfinolib.util.ResourceId;
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +19,7 @@ public class ModIconsDatapack extends ModDatapack<ModIconsMap, ModIconsMap> {
     public static final DatapackDefinition<ModIconsMap> DEFINITION = new DatapackDefinition<>(KEY, ModIconsMap.STREAM_CODEC);
     private ModIconsMap DATA = new ModIconsMap(new HashMap<>());
 
-    public ModIconsDatapack(RegistryAccess registryAccess) {
+    public ModIconsDatapack(HolderLookup.Provider registryAccess) {
         super(ModIconsMap.CODEC, DEFINITION, registryAccess);
     }
 

@@ -6,7 +6,7 @@ import me.alfie.immersiveenchanting.gui.EnchantingTableScreen;
 import me.alfie.immersiveenchanting.gui.tab.enchanting.node.BranchManager;
 import me.alfie.immersiveenchanting.gui.tab.enchanting.node.NodeBranch;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Represents the main "Enchanting" tab in the {@link EnchantingTableScreen}.

@@ -26,7 +26,7 @@ public enum GiveRandomAncientBookCommand implements ModCommand {
                         context -> {
                             Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "target");
                             for(ServerPlayer player : players) {
-                                ItemStack ancientBook = new ItemStack(ModItems.ANCIENT_BOOK.get(), 1);
+                                ItemStack ancientBook = new ItemStack(ModItems.ANCIENT_BOOK, 1);
                                 EnchantmentUtil.setStoredEnchantment(
                                         ancientBook,
                                         CostRegistry.server().getRandomEnchantment(context.getSource().getLevel().getRandom()));

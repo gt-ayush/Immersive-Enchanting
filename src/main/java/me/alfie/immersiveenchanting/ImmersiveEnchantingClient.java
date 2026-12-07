@@ -1,22 +1,36 @@
 package me.alfie.immersiveenchanting;
 
+import me.alfie.alfinolib.networking.Networking;
+import me.alfie.alfinolib.datapacks.client.ClientDatapackUpdatedEvent;
+import me.alfie.immersiveenchanting.api.ApiPostEvents;
+import me.alfie.immersiveenchanting.api.description.RegisterDescriptionLayoutEvent;
+import me.alfie.immersiveenchanting.api.description.TooltipDescriptionExtensions;
 import me.alfie.immersiveenchanting.client.EnchantingTableItemRenderer;
+import me.alfie.immersiveenchanting.config.ClientConfig;
+import me.alfie.immersiveenchanting.config.ServerConfig;
+import me.alfie.immersiveenchanting.datapack.enchantment_cost.CostDatapack;
+import me.alfie.immersiveenchanting.gui.EnchantingTableScreen;
+import me.alfie.immersiveenchanting.gui.ModMenus;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-@Mod(value = ImmersiveEnchanting.MODID, dist = Dist.CLIENT)
-public class ImmersiveEnchantingClient {
+public class ImmersiveEnchantingClient implements ClientModInitializer {
 
-    public ImmersiveEnchantingClient(ModContainer container) {
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-    }
-
-    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(BlockEntityType.ENCHANTING_TABLE, EnchantingTableItemRenderer::new);
+    @Override
+    public void onInitializeClient() {
+        ClientConfig.load();
+        Networking.initClient();
+        MenuScreens.register(ModMenus.ENCHANTING_TABLE_MENU, EnchantingTableScreen::new);
+        BlockEntityRenderers.register(BlockEntityType.ENCHANTING_TABLE, EnchantingTableItemRenderer::new);
+        ClientDatapackUpdatedEvent.EVENT.register(CostDatapack::resolveClientRegistry);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ServerConfig.restoreLocalSettings());
+        TooltipDescriptionExtensions.registerInternalTooltipDescriptions(
+                new RegisterDescriptionLayoutEvent(TooltipDescriptionExtensions::register)
+        );
+        ClientLifecycleEvents.CLIENT_STARTED.register(client -> ApiPostEvents.postRegisterTooltipDescriptionsEvent());
     }
 }

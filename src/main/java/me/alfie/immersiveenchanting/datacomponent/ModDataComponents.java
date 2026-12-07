@@ -1,25 +1,24 @@
 package me.alfie.immersiveenchanting.datacomponent;
 
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 
-public class ModDataComponents {
-    public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES =
-            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ImmersiveEnchanting.MODID);
-
-    public static final DeferredHolder<DataComponentType<?>, @NotNull DataComponentType<ReplicatedDataComponent>> REPLICATED = DATA_COMPONENT_TYPES.registerComponentType(
-            "replicated",
-            builder -> builder
+public final class ModDataComponents {
+    public static final DataComponentType<ReplicatedDataComponent> REPLICATED = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(ImmersiveEnchanting.MODID, "replicated"),
+            DataComponentType.<ReplicatedDataComponent>builder()
                     .persistent(ReplicatedDataComponent.CODEC)
                     .networkSynchronized(ReplicatedDataComponent.STREAM_CODEC)
+                    .build()
     );
 
-    public static void register(IEventBus eventBus) {
-        DATA_COMPONENT_TYPES.register(eventBus);
+    private ModDataComponents() {
+    }
+
+    public static void register() {
     }
 }

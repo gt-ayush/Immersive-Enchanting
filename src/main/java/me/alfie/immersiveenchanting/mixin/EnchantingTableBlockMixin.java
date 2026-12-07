@@ -60,7 +60,7 @@ public abstract class EnchantingTableBlockMixin {
         boolean shelfIsValid = false;
 
         // Mod's creative bookshelf always counts.
-        if (shelfState.is(ModBlocks.CREATIVE_BOOKSHELF_BLOCK.get())) {
+        if (shelfState.is(ModBlocks.CREATIVE_BOOKSHELF_BLOCK)) {
             shelfIsValid = true;
         } else {
             // Chiseled bookshelf with at least one item.

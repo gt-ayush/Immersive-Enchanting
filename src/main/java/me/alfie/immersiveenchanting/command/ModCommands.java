@@ -12,15 +12,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permission;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionSet;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.List;
 
 public class ModCommands {
 
-    public static void register(RegisterCommandsEvent event) {
-        CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
-
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         List<ModCommand> commands = List.of(
                 DisabledEnchantmentsCommand.COMMAND,
                 EnabledEnchantmentsCommand.COMMAND,

@@ -39,7 +39,7 @@ public class BookshelfChecker {
             List<ItemStack> books = getBooks(bookshelf);
 
             for(ItemStack stack : books) {
-                if(stack.getItem() == ModItems.ANCIENT_BOOK.get()) {
+                if(stack.getItem() == ModItems.ANCIENT_BOOK) {
                     Holder<Enchantment> enchantmentHolder = EnchantmentUtil.getStoredEnchantment(stack);
                     if(enchantmentHolder != null) result.add(enchantmentHolder);
                 }
@@ -152,7 +152,7 @@ public class BookshelfChecker {
                 2, ServerConfig.getBookshelfSearchRadius().z(),
                 checkPos ->
                 level.getBlockState(checkPos).getBlock()
-                        .equals(ModBlocks.CREATIVE_BOOKSHELF_BLOCK.get())
+                        .equals(ModBlocks.CREATIVE_BOOKSHELF_BLOCK)
         );
     }
 }

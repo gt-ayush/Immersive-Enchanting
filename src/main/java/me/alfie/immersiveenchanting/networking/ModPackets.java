@@ -22,12 +22,13 @@ public class ModPackets {
         }
     };
 
-    public static void register(NetworkRegisterEvent event) {
-        event.register(Networking.Side.CLIENT, AvailableEnchantmentsPacket.TYPE, AvailableEnchantmentsPacket.STREAM_CODEC);
-        event.register(Networking.Side.SERVER, EnchantPacket.TYPE, EnchantPacket.STREAM_CODEC);
-        event.register(Networking.Side.SERVER, RemoveEnchantmentPacket.TYPE, RemoveEnchantmentPacket.STREAM_CODEC);
-        event.register(Networking.Side.SERVER, ReplicatePacket.TYPE, ReplicatePacket.STREAM_CODEC);
-        event.register(Networking.Side.SERVER, TransmutePacket.TYPE, TransmutePacket.STREAM_CODEC);
-        event.register(Networking.Side.SERVER, UpdateToolSlotPacket.TYPE, UpdateToolSlotPacket.STREAM_CODEC);
+    public static void register() {
+        NetworkRegisterEvent.register(Networking.Side.CLIENT, AvailableEnchantmentsPacket.TYPE, AvailableEnchantmentsPacket.STREAM_CODEC);
+        NetworkRegisterEvent.register(Networking.Side.CLIENT, ServerConfigSyncPacket.TYPE, ServerConfigSyncPacket.STREAM_CODEC);
+        NetworkRegisterEvent.register(Networking.Side.SERVER, EnchantPacket.TYPE, EnchantPacket.STREAM_CODEC);
+        NetworkRegisterEvent.register(Networking.Side.SERVER, RemoveEnchantmentPacket.TYPE, RemoveEnchantmentPacket.STREAM_CODEC);
+        NetworkRegisterEvent.register(Networking.Side.SERVER, ReplicatePacket.TYPE, ReplicatePacket.STREAM_CODEC);
+        NetworkRegisterEvent.register(Networking.Side.SERVER, TransmutePacket.TYPE, TransmutePacket.STREAM_CODEC);
+        NetworkRegisterEvent.register(Networking.Side.SERVER, UpdateToolSlotPacket.TYPE, UpdateToolSlotPacket.STREAM_CODEC);
     }
 }

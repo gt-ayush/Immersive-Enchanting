@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Fabric: Build",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": ["build"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Fabric: Run Client",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": ["runClient"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Fabric: Run Server",
+      "type": "shell",
+      "command": "${workspaceFolder}\\gradlew.bat",
+      "args": ["runServer"],
+      "problemMatcher": []
+    }
+  ]
+}

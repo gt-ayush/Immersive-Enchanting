@@ -12,9 +12,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +36,7 @@ public final class EnchantmentUtil {
     public static List<ResourceKey<Enchantment>> toResourceKeys(List<Holder<Enchantment>> enchantmentHolders) {
         List<ResourceKey<Enchantment>> result = new ArrayList<>(enchantmentHolders.size());
         for(Holder<Enchantment> enchantmentHolder : enchantmentHolders) {
-            result.add(enchantmentHolder.getKey());
+            result.add(enchantmentHolder.unwrapKey().orElseThrow());
         }
         return result;
     }
@@ -71,7 +72,7 @@ public final class EnchantmentUtil {
         if(stack.has(DataComponents.STORED_ENCHANTMENTS)) {
             return stack.get(DataComponents.STORED_ENCHANTMENTS);
         } else {
-            return stack.getTagEnchantments();
+            return stack.getEnchantments();
         }
     }
 
@@ -82,7 +83,7 @@ public final class EnchantmentUtil {
         if(stack.has(DataComponents.STORED_ENCHANTMENTS)) {
             return stack.get(DataComponents.STORED_ENCHANTMENTS).getLevel(enchantmentHolder);
         } else {
-            return stack.getEnchantmentLevel(enchantmentHolder);
+            return EnchantmentHelper.getItemEnchantmentLevel(enchantmentHolder, stack);
         }
     }
 
@@ -92,7 +93,7 @@ public final class EnchantmentUtil {
 
     public static boolean isReplicated(ItemStack ancientBook) {
         if(!ancientBook.has(ModDataComponents.REPLICATED)) return false;
-        return ancientBook.get(ModDataComponents.REPLICATED.get()).isReplicated();
+        return ancientBook.get(ModDataComponents.REPLICATED).isReplicated();
     }
 
     public static List<Holder<Enchantment>> getAllEnchantmentsInRegistry(HolderLookup.Provider lookup) {

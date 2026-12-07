@@ -4,13 +4,14 @@ import me.alfie.immersiveenchanting.datapack.enchantment_cost.CostRegistry;
 import me.alfie.immersiveenchanting.gui.canvas.Canvas;
 import me.alfie.immersiveenchanting.gui.tab.enchanting.node.NodeBranch;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.Event;
+import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.EventFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * NeoForge event fired on the NeoForge event bus each time the enchanting tab builds its branch list.
+ * Fabric event fired each time the enchanting tab builds its branch list.
  *
  * <p>Internal branches (enchantments, transmute, replicate, mod-filters) are added first by
  * {@link me.alfie.immersiveenchanting.gui.tab.enchanting.node.BranchFactory}. Listeners can call
@@ -19,7 +20,15 @@ import java.util.List;
  * <p>The item in the tool slot, the server-side cost registry, and the canvas are available
  * via the event getters so that listeners can tailor branches to the current context.
  */
-public class BuildBranchesEvent extends Event {
+public class BuildBranchesEvent {
+    public static final Event<Listener> EVENT = EventFactory.createArrayBacked(
+            Listener.class,
+            listeners -> event -> {
+                for (Listener listener : listeners) {
+                    listener.buildBranches(event);
+                }
+            }
+    );
     private final ItemStack stack;
     private final CostRegistry costRegistry;
     private final Canvas canvas;
@@ -58,5 +67,10 @@ public class BuildBranchesEvent extends Event {
 
     public void addBranches(List<NodeBranch> branches) {
         this.branches.addAll(branches);
+    }
+
+    @FunctionalInterface
+    public interface Listener {
+        void buildBranches(BuildBranchesEvent event);
     }
 }

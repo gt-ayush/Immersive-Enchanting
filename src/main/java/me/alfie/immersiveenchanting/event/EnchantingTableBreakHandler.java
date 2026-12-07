@@ -8,7 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Collections;
 
@@ -23,13 +24,8 @@ import java.util.Collections;
  */
 public final class EnchantingTableBreakHandler {
 
-    public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled()) return;
-        if (!(event.getLevel() instanceof Level level) || level.isClientSide()) return;
-
-        BlockPos pos = event.getPos();
-        BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof EnchantingTableBlockEntity)) return;
+    public static boolean beforeBlockBreak(Level level, Player player, BlockPos pos, BlockState state, BlockEntity be) {
+        if (level.isClientSide() || !(be instanceof EnchantingTableBlockEntity)) return true;
 
         IEnchantingTableInventory inventory = (IEnchantingTableInventory) be;
         NonNullList<ItemStack> items = inventory.immersive$getItems();
@@ -38,12 +34,13 @@ public final class EnchantingTableBreakHandler {
         for (ItemStack stack : items) {
             if (!stack.isEmpty()) { anything = true; break; }
         }
-        if (!anything) return;
+        if (!anything) return true;
 
         Containers.dropContents(level, pos, items);
 
         // Clear the list so nothing can be duplicated if the BE is read again
         // before unloading.
         Collections.fill(items, ItemStack.EMPTY);
+        return true;
     }
 }

@@ -11,7 +11,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -40,8 +39,7 @@ public record UpdateToolSlotPacket(int mode) implements NetworkPacket<UpdateTool
 
 
     @Override
-    public void exec(IPayloadContext context) {
-        Player player = context.player();
+    public void exec(Player player) {
         if(!(player.containerMenu instanceof EnchantingTableMenu menu)) return;
 
         Mode updateMode = Mode.values()[mode];

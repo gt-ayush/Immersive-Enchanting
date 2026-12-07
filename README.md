@@ -1,25 +1,28 @@
+# Immersive Enchanting
 
-Installation information
-=======
+Fabric port of Immersive Enchanting for Minecraft 26.1.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Development setup
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+This project uses Fabric Loader, Fabric API, and Fabric Loom. Yarn has no
+published mappings for Minecraft 26.1, and that release is distributed in an
+unobfuscated form, so the source uses Minecraft's Mojang-named classes directly.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+The local AlfinoLib Fabric project is a composite Gradle build dependency. By
+default, Gradle expects it at `../AlfinoLib` (the sibling checkout's `fabric`
+branch). To use another checkout, set `alfinolib_path` in `gradle.properties`
+or pass `-Palfinolib_path=<path>` to Gradle.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Build with:
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+```shell
+./gradlew build
+```
+
+In the VS Code terminal on Windows, use `.\gradlew.bat build`. Fabric Loom also
+provides `runClient` and `runServer` development tasks.
+
+Client settings are stored in `config/immersiveenchanting-client.properties`;
+server gameplay settings are stored in
+`config/immersiveenchanting-server.properties` and synchronized to joining
+clients.

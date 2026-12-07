@@ -15,6 +15,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -53,8 +53,7 @@ public record TransmutePacket() implements NetworkPacket<TransmutePacket> {
     public static final StreamCodec<RegistryFriendlyByteBuf, TransmutePacket> STREAM_CODEC = StreamCodec.unit(new TransmutePacket());
 
     @Override
-    public void exec(IPayloadContext context) {
-        Player player = context.player();
+    public void exec(Player player) {
         Level level = player.level();
         if(!(player.containerMenu instanceof EnchantingTableMenu menu)) return;
 
@@ -93,7 +92,7 @@ public record TransmutePacket() implements NetworkPacket<TransmutePacket> {
                     newEnchantmentName).withStyle(ChatFormatting.GRAY);
 
             player.sendOverlayMessage(actionBarMessage);
-            player.closeContainer();
+            if (player instanceof ServerPlayer serverPlayer) serverPlayer.closeContainer();
 
             FxHelper.playTransmute((ServerLevel) level, tablePos);
         }

@@ -55,7 +55,7 @@ public record ModIconsMap(Map<String, Identifier> map) {
      */
     public ItemStack getAsItemStack(String modid) {
         Identifier id = map().get(modid);
-        if (id == null) return new ItemStack(ModItems.ANCIENT_BOOK.get());
+        if (id == null) return new ItemStack(ModItems.ANCIENT_BOOK);
 
         return BuiltInRegistries.ITEM.get(id)
                 .map(item -> new ItemStack(item, 1))

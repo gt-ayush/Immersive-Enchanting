@@ -13,10 +13,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -40,8 +40,7 @@ public record ReplicatePacket() implements NetworkPacket<ReplicatePacket> {
     public static StreamCodec<RegistryFriendlyByteBuf, ReplicatePacket> STREAM_CODEC = StreamCodec.unit(new ReplicatePacket());
 
     @Override
-    public void exec(IPayloadContext context) {
-        Player player = context.player();
+    public void exec(Player player) {
         Level level = player.level();
         if(!(player.containerMenu instanceof EnchantingTableMenu menu)) return;
 
@@ -67,7 +66,7 @@ public record ReplicatePacket() implements NetworkPacket<ReplicatePacket> {
             }
 
             FxHelper.playReplicate((ServerLevel) level, tablePos);
-            player.closeContainer();
+            if (player instanceof ServerPlayer serverPlayer) serverPlayer.closeContainer();
         }
     }
 }

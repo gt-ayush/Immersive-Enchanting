@@ -65,7 +65,7 @@ public abstract class ItemStackMixin {
     private <T extends net.minecraft.world.item.component.TooltipProvider>
     void immersiveenchanting$addToTooltip(DataComponentType<T> type, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> consumer, TooltipFlag flag, CallbackInfo ci) {
         ItemStack self = (ItemStack)(Object)this;
-        if (type == DataComponents.STORED_ENCHANTMENTS && self.is(ModItems.ANCIENT_BOOK.get())) {
+        if (type == DataComponents.STORED_ENCHANTMENTS && self.is(ModItems.ANCIENT_BOOK)) {
             ItemEnchantments enchantments = self.get(DataComponents.STORED_ENCHANTMENTS);
 
             MutableComponent component = Component.empty();
@@ -78,7 +78,7 @@ public abstract class ItemStackMixin {
                     consumer.accept(component.withStyle(ChatFormatting.GOLD));
 
                     if(ClientConfig.isShowAddedByTooltipEnabled()) {
-                        String modName = ImmersiveEnchanting.getModName(enchantmentHolder.getKey()
+                        String modName = ImmersiveEnchanting.getModName(enchantmentHolder.unwrapKey().orElseThrow()
                                 .identifier()
                                 .getNamespace());
 
